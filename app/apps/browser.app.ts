@@ -1,5 +1,5 @@
 import Nesoi from '$';
-import { BrowserApp } from 'nesoi/lib/engine/apps/browser/browser.app';
+import { BrowserApp } from 'nesoi/lib/bundler/browser/browser.app';
 import { BrowserDBBucketAdapter } from 'nesoi/lib/elements/entities/bucket/adapters/browserdb.bucket_adapter';
 import { BrowserDBService } from 'nesoi/lib/elements/entities/bucket/adapters/browserdb.service';
 
@@ -20,6 +20,7 @@ export default new BrowserApp('@nesoi/architect-for-browser', Nesoi)
 
   .modules([
     'core',
+    'ci',
     'database'
   ])
 
@@ -43,7 +44,7 @@ export default new BrowserApp('@nesoi/architect-for-browser', Nesoi)
    *  Authentication
    */
 
-  .config.authn({
+  .config.auth({
     // Here you declare authentication providers for the authentication users
     // declared on the space (nesoi.ts)
   })
@@ -73,6 +74,25 @@ export default new BrowserApp('@nesoi/architect-for-browser', Nesoi)
         adapter: ($, {idb}) => new BrowserDBBucketAdapter($, idb)
       },
       node: {
+        adapter: ($, {idb}) => new BrowserDBBucketAdapter($, idb)
+      },
+    },
+    trx: {
+      wrap: BrowserDBService.wrap('idb')
+    },
+    trash: {
+      // Here you can configure the soft-delete behavior of this module
+    }
+  })
+  .config.module('ci', {
+    buckets: {
+      job: {
+        adapter: ($, {idb}) => new BrowserDBBucketAdapter($, idb)
+      },
+      log: {
+        adapter: ($, {idb}) => new BrowserDBBucketAdapter($, idb)
+      },
+      routine: {
         adapter: ($, {idb}) => new BrowserDBBucketAdapter($, idb)
       },
     },

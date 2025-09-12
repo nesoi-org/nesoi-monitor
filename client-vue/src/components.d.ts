@@ -9,8 +9,11 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AppFooter: typeof import('./components/AppFooter.vue')['default']
+    copy: typeof import('./components/Graph copy.vue')['default']
+    ElementView: typeof import('./components/ElementView.vue')['default']
     Graph: typeof import('./components/Graph.vue')['default']
     HelloWorld: typeof import('./components/HelloWorld.vue')['default']
+    NodeView: typeof import('./components/NodeView.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
   }

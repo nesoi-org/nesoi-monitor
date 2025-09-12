@@ -20,31 +20,19 @@ export default nesoi.constants('core')
         }),
         'psql': $.opt({
             alias: 'PostgreSQL'
-        })
+        }),
+        'ice': $.opt({
+            alias: 'ICE'
+        }),
     }))
 
     .enum('credentials_type', $ => ({
         'pass': $.opt({
             alias: 'Password'
         }),
-        'user:pass': $.opt({
-            alias: 'Username and Password separated by a :'
-        }),
         'ssh_key': $.opt({
             alias: 'SSH Key'
         })
-    }))
-
-    .enum('device_type', $ => ({
-        'digitalocean.droplet': $.opt({
-            alias: 'Digital Ocean Droplet'
-        }),
-        'db': $.opt({
-            alias: 'Database'
-        }),
-        'ext': $.opt({
-            alias: 'External Application'
-        }),
     }))
 
     .enum('container_type', $ => ({

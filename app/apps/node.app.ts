@@ -1,4 +1,4 @@
-import { MonolythApp } from 'nesoi/lib/engine/apps/monolyth/monolyth.app';
+import { MonolythApp } from 'nesoi/lib/bundler/monolyth/monolyth.app';
 import Nesoi from '$';
 import { JSONBucketAdapter } from 'nesoi/lib/elements/entities/bucket/adapters/json.bucket_adapter';
 import { DeviceCLI } from '../modules/shell/lib/device.cli';
@@ -39,7 +39,7 @@ export default new MonolythApp('@nesoi/architect', Nesoi)
    *  Authentication
    */
 
-  .config.authn({
+  .config.auth({
     // Here you declare authentication providers for the authentication users
     // declared on the space (nesoi.ts)
   })
@@ -53,7 +53,7 @@ export default new MonolythApp('@nesoi/architect', Nesoi)
       container: {
         adapter: $ => new JSONBucketAdapter($, 'data.json')
       },
-      credentials: {
+      credential: {
         adapter: $ => new JSONBucketAdapter($, 'data.json')
       },
       device_type: {

@@ -10,10 +10,10 @@
 <script lang="ts" setup>
 import { useAppStore } from './stores/app';
 
-  const daemonReady = ref(false);
-  onBeforeMount(() => {
-    useAppStore().boot().then(() => {
-      daemonReady.value = true;
-    })
+const daemonReady = ref(false);
+onBeforeMount(() => {
+  useAppStore().boot().then(() => {
+    daemonReady.value = true;
   })
+})
 </script>

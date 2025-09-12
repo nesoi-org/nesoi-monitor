@@ -2,6 +2,8 @@ import nesoi from "$";
 
 export default nesoi.bucket('core::link')
   .model($ => ({
+    _t: $.literal<'link'>(/link/),
+
     id: $.string,
     alias: $.string.optional,
     color: $.string.optional,

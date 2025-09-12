@@ -7,8 +7,9 @@ export default nesoi.bucket('core::credential')
     color: $.string.optional,
     
     type: $.enum('credentials_type'),
-
+    
     environment_id: $.string.optional,
     
+    user: $.string,
     value: $.string.encrypt('CREDENTIALS_CRYPTO_KEY')
   }))

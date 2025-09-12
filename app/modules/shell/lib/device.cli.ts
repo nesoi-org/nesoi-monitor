@@ -14,11 +14,11 @@ export class cmd_ssh extends CLICommand {
   }
 
   async run(daemon: Daemon<NesoiMonitor, keyof NesoiMonitor['modules']>) {
-    // await daemon.trx('device').run(async trx => {
-    //   await trx.job('ssh').run({
-    //     $: 'ssh.interactive'
-    //   })
-    // });
+    await daemon.trx('shell').run(async trx => {
+      await trx.job('ssh').run({
+        $: 'ssh.interactive'
+      })
+    });
   }
 }
 

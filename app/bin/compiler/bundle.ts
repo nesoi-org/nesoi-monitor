@@ -4,8 +4,8 @@ import Nesoi from '../../nesoi';
 import * as fs from 'fs';
 import path from 'path';
 import UI from 'nesoi/lib/engine/cli/ui';
-import { MonolythApp } from 'nesoi/lib/engine/apps/monolyth/monolyth.app';
-import { BrowserApp } from 'nesoi/lib/engine/apps/browser/browser.app';
+import { MonolythApp } from 'nesoi/lib/bundler/monolyth/monolyth.app';
+import { BrowserApp } from 'nesoi/lib/bundler/browser/browser.app';
 import Shell from 'nesoi/lib/engine/util/shell';
 
 Log.level = process.argv.includes('--debug') ? 'debug' : 'info';
@@ -34,10 +34,10 @@ async function main() {
 
   if (app !== '[No App, Elements only]') {
     if (app.includes('browser')) {
-      await BrowserApp.compile(compiler, './apps/'+app);
+      await BrowserApp.bundle(compiler, './apps/'+app);
     }
     else {
-      await MonolythApp.compile(compiler, './apps/'+app);
+      await MonolythApp.bundle(compiler, './apps/'+app);
     }
   }
 

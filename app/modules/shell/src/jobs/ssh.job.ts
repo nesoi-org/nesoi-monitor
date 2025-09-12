@@ -34,7 +34,24 @@ export default nesoi.job('shell::ssh')
         if (!device.ssh_address) {
             throw new Error('Device has no SSH address');
         }
+        if (!device.ssh_credential_id) {
+            throw new Error('Device has no SSH credential');
+        }
 
-        const cmd = `ssh ${device.ssh_address}`;
+        const credential = await $.trx.bucket('core::device').readLink('credential');
+        if (!credential) {
+            throw new Error(`SSH credential '${device.ssh_credential_id}' not found`);
+        }
+
+        const [host, port] = device.ssh_address.split(':');
+
+        let cmd;
+        switch (credential.type) {
+            case 'pass':
+                cmd = `ssh -o StrictHostKeyChecking=no -o PubkeyAuthentication=no ${port ? '-p ' + port : ''} ${credential.user}:${credential.value}@${host}`;
+            case 'ssh_key':
+                cmd = `ssh -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -i ${credential.value} ${port ? '-p ' + port : ''} ${credential.user}@${host}`;
+        }
+
         await Shell.cmd(process.cwd(), cmd);
     })
